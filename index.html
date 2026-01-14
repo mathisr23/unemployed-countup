@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compteur de Chômage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Particules flottantes -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 9s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 12s;"></div>
+
+    <div class="container">
+        <h1>Depuis combien de temps suis-je au chômage après avoir obtenu mon diplôme ?</h1>
+
+        <div class="counter-grid">
+            <div class="counter-box">
+                <div class="counter-value" id="years">0</div>
+                <div class="counter-label">Années</div>
+            </div>
+            <div class="counter-box">
+                <div class="counter-value" id="months">0</div>
+                <div class="counter-label">Mois</div>
+            </div>
+            <div class="counter-box">
+                <div class="counter-value" id="days">0</div>
+                <div class="counter-label">Jours</div>
+            </div>
+            <div class="counter-box">
+                <div class="counter-value" id="hours">0</div>
+                <div class="counter-label">Heures</div>
+            </div>
+            <div class="counter-box">
+                <div class="counter-value" id="seconds">0</div>
+                <div class="counter-label">Secondes</div>
+            </div>
+        </div>
+
+        <div class="start-date">
+            Le compteur continue d'augmenter pendant que tu lis ça…
+        </div>
+
+        <div class="start-date" style="margin-top: 1rem;">
+            200+ candidatures • 1 portfolio que même ma mère n'a pas vu en entier • 6 projets • Des dizaines de projets
+            avortés • 0 entretien RH • <strong>0 dignité restante</strong>
+        </div>
+
+        <div class="skills-section">
+            <h2 class="skills-title">Mes compétences acquises pendant cette période bénie</h2>
+            <ul class="skills-list">
+                <li>Maîtrise avancée du doomscrolling LinkedIn</li>
+                <li>Niveau C1 en reformulation de « disponible immédiatement »</li>
+                <li>Expert en ouvrir/fermer 17 onglets Indeed par jour</li>
+                <li>400h+ sur Canva à refaire le CV pour la 47e fois</li>
+                <li>Niveau expert en détecter le message "nous avons choisi un autre profil plus en adéquation"</li>
+                <li>Maîtrise du "ça va aller" prononcé à voix haute seul dans sa chambre à 3h du mat"</li>
+                <li>9/10 en scroll infini sur Awwwards pour se torturer avec des sites primés qui ont 0 bug, 120fps
+                    smooth scroll, shaders de ouf et des transitions que je mettrais 3 ans à coder seul dans ma chambre
+                </li>
+            </ul>
+        </div>
+
+        <div class="cta-section">
+            <a href="mailto:rivieremathis23@gmail.com" class="cta-button">
+                <span class="cta-button-text">
+                    Me contacter quand même ?
+                    <span class="cta-subtext">Oui je suis toujours disponible immédiatement (depuis 1 an et 4
+                        mois)</span>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="coffeePopup">
+        <div class="popup-box">
+            <div class="popup-title">Tu es toujours là ?</div>
+            <div class="popup-coffee">☕</div>
+            <div class="popup-message">
+                … Moi aussi. On est deux perdants.<br>
+                Veux-tu un café virtuel ?<br>
+                <small style="color: rgba(255, 255, 255, 0.5);">(il est froid depuis 14 mois)</small>
+            </div>
+            <button class="popup-close" onclick="closePopup()">Non merci, j'ai déjà assez de problèmes</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
