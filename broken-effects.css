@@ -1,0 +1,313 @@
+/* ========================================
+   EXTREME BROKEN/DEPRESSING OVERLAYS
+   ======================================== */
+
+/* Heavy vignette - darkness closing in */
+.vignette-overlay {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center,
+            transparent 0%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.25) 75%,
+            rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none;
+    z-index: 995;
+    animation: vignettePulse 8s ease-in-out infinite;
+}
+
+@keyframes vignettePulse {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Cracked screen overlay */
+.crack-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(135deg, transparent 45%, rgba(200, 200, 200, 0.03) 46%, rgba(200, 200, 200, 0.03) 47%, transparent 48%),
+        linear-gradient(45deg, transparent 45%, rgba(200, 200, 200, 0.03) 46%, rgba(200, 200, 200, 0.03) 47%, transparent 48%),
+        linear-gradient(155deg, transparent 48%, rgba(255, 255, 255, 0.02) 49%, rgba(255, 255, 255, 0.02) 50%, transparent 51%),
+        linear-gradient(-45deg, transparent 55%, rgba(200, 200, 200, 0.025) 56%, rgba(200, 200, 200, 0.025) 57%, transparent 58%),
+        linear-gradient(65deg, transparent 60%, rgba(150, 150, 150, 0.015) 61%, rgba(150, 150, 150, 0.015) 62%, transparent 63%);
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 994;
+    opacity: 0.4;
+    animation: crackFlicker 5s ease-in-out infinite;
+}
+
+@keyframes crackFlicker {
+
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    15%,
+    18% {
+        opacity: 0.3;
+    }
+
+    45% {
+        opacity: 0.8;
+    }
+}
+
+/* TV Static/Noise overlay */
+.static-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(0deg, transparent 0px, rgba(255, 255, 255, 0.03) 1px, transparent 2px),
+        repeating-linear-gradient(90deg, transparent 0px, rgba(255, 255, 255, 0.03) 1px, transparent 2px);
+    background-size: 4px 4px;
+    pointer-events: none;
+    z-index: 996;
+    opacity: 0.12;
+    animation: staticNoise 0.2s infinite;
+}
+
+@keyframes staticNoise {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0.2;
+    }
+
+    25% {
+        transform: translate(-2px, 2px);
+        opacity: 0.15;
+    }
+
+    50% {
+        transform: translate(2px, -2px);
+        opacity: 0.25;
+    }
+
+    75% {
+        transform: translate(-2px, -2px);
+        opacity: 0.1;
+    }
+
+    100% {
+        transform: translate(2px, 2px);
+        opacity: 0.2;
+    }
+}
+
+/* Scan lines - old TV effect */
+.scanlines-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.08),
+            rgba(0, 0, 0, 0.08) 1px,
+            transparent 1px,
+            transparent 2px);
+    pointer-events: none;
+    z-index: 993;
+    animation: scanlineMove 8s linear infinite;
+}
+
+@keyframes scanlineMove {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(10px);
+    }
+}
+
+/* Rain drops effect */
+.rain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 992;
+    opacity: 0.8;
+}
+
+.rain-drop {
+    position: absolute;
+    width: 2px;
+    height: 30px;
+    background: linear-gradient(to bottom, transparent, rgba(180, 180, 180, 0.7), rgba(150, 150, 150, 0.5), transparent);
+    animation: rainFall 1.5s linear infinite;
+    box-shadow: 0 0 3px rgba(180, 180, 180, 0.4);
+}
+
+.rain-drop:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.rain-drop:nth-child(2) {
+    left: 20%;
+    animation-delay: 0.3s;
+    height: 25px;
+}
+
+.rain-drop:nth-child(3) {
+    left: 30%;
+    animation-delay: 0.6s;
+}
+
+.rain-drop:nth-child(4) {
+    left: 40%;
+    animation-delay: 0.9s;
+    height: 18px;
+}
+
+.rain-drop:nth-child(5) {
+    left: 50%;
+    animation-delay: 1.2s;
+}
+
+.rain-drop:nth-child(6) {
+    left: 60%;
+    animation-delay: 0.2s;
+    height: 22px;
+}
+
+.rain-drop:nth-child(7) {
+    left: 70%;
+    animation-delay: 0.5s;
+}
+
+.rain-drop:nth-child(8) {
+    left: 80%;
+    animation-delay: 0.8s;
+    height: 24px;
+}
+
+.rain-drop:nth-child(9) {
+    left: 90%;
+    animation-delay: 1.1s;
+}
+
+.rain-drop:nth-child(10) {
+    left: 15%;
+    animation-delay: 0.4s;
+}
+
+.rain-drop:nth-child(11) {
+    left: 25%;
+    animation-delay: 0.7s;
+    height: 21px;
+}
+
+.rain-drop:nth-child(12) {
+    left: 35%;
+    animation-delay: 1s;
+}
+
+.rain-drop:nth-child(13) {
+    left: 45%;
+    animation-delay: 0.1s;
+    height: 19px;
+}
+
+.rain-drop:nth-child(14) {
+    left: 55%;
+    animation-delay: 0.6s;
+}
+
+.rain-drop:nth-child(15) {
+    left: 65%;
+    animation-delay: 0.9s;
+    height: 23px;
+}
+
+@keyframes rainFall {
+    0% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    90% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Dust/Faded overlay effects */
+.dust-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 991;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(140, 130, 110, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(140, 130, 110, 0.10) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(130, 120, 100, 0.11) 0%, transparent 60%),
+        radial-gradient(circle at 60% 20%, rgba(120, 110, 90, 0.09) 0%, transparent 50%);
+    opacity: 1;
+    animation: dustFloat 20s ease-in-out infinite;
+}
+
+@keyframes dustFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-10px);
+        opacity: 0.6;
+    }
+}
+
+/* Sun damage/faded spots */
+.faded-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 990;
+    background-image:
+        radial-gradient(ellipse at 30% 40%, rgba(120, 110, 90, 0.04) 0%, transparent 40%),
+        radial-gradient(ellipse at 70% 60%, rgba(110, 100, 80, 0.035) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 80%, rgba(100, 90, 70, 0.03) 0%, transparent 50%);
+    opacity: 0.7;
+    mix-blend-mode: lighten;
+}

@@ -7,9 +7,35 @@
     <title>Compteur de Chômage</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="broken-effects.css">
 </head>
 
 <body>
+    <!-- Broken/Depressing Visual Overlays -->
+    <div class="vignette-overlay"></div>
+    <div class="crack-overlay"></div>
+    <div class="static-overlay"></div>
+    <div class="scanlines-overlay"></div>
+    <div class="rain-overlay">
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+        <div class="rain-drop"></div>
+    </div>
+    <div class="dust-particles"></div>
+    <div class="faded-overlay"></div>
+
     <!-- Particules flottantes -->
     <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
     <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
@@ -55,13 +81,16 @@
         <div class="skills-section">
             <h2 class="skills-title">Mes compétences acquises pendant cette période bénie</h2>
             <ul class="skills-list">
-                <li>Maîtrise avancée du doomscrolling LinkedIn</li>
-                <li>Niveau C1 en reformulation de « disponible immédiatement »</li>
-                <li>Expert en ouvrir/fermer 17 onglets Indeed par jour</li>
-                <li>400h+ sur Canva à refaire le CV pour la 47e fois</li>
-                <li>Niveau expert en détecter le message "nous avons choisi un autre profil plus en adéquation"</li>
-                <li>Maîtrise du "ça va aller" prononcé à voix haute seul dans sa chambre à 3h du mat"</li>
-                <li>9/10 en scroll infini sur Awwwards pour se torturer avec des sites primés qui ont 0 bug, 120fps
+                <li style="--item-index: 0;">Maîtrise avancée du doomscrolling LinkedIn</li>
+                <li style="--item-index: 1;">Niveau C1 en reformulation de « disponible immédiatement »</li>
+                <li style="--item-index: 2;">Expert en ouvrir/fermer 17 onglets Indeed par jour</li>
+                <li style="--item-index: 3;">400h+ sur Canva à refaire le CV pour la 47e fois</li>
+                <li style="--item-index: 4;">Niveau expert en détecter le message "nous avons choisi un autre profil
+                    plus en adéquation"</li>
+                <li style="--item-index: 5;">Maîtrise du "ça va aller" prononcé à voix haute seul dans sa chambre à 3h
+                    du mat"</li>
+                <li style="--item-index: 6;">9/10 en scroll infini sur Awwwards pour se torturer avec des sites primés
+                    qui ont 0 bug, 120fps
                     smooth scroll, shaders de ouf et des transitions que je mettrais 3 ans à coder seul dans ma chambre
                 </li>
             </ul>
