@@ -2,6 +2,230 @@
    EXTREME BROKEN/DEPRESSING OVERLAYS
    ======================================== */
 
+/* Hanging light bulb scene */
+.bulb-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 997;
+}
+
+.bulb-wire {
+    position: absolute;
+    top: 0;
+    left: 58%;
+    width: 2px;
+    height: 70px;
+    background: linear-gradient(to bottom, rgba(20, 20, 20, 0.9), rgba(45, 40, 30, 0.85));
+    transform-origin: top center;
+    animation: bulbSway 7s ease-in-out infinite;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+.bulb {
+    position: absolute;
+    top: 62px;
+    left: calc(58% - 30px);
+    width: 60px;
+    height: 90px;
+    transform-origin: 50% -62px;
+    animation: bulbSway 7s ease-in-out infinite, bulbFlicker 3.1s steps(1, end) infinite;
+    filter: drop-shadow(0 0 12px rgba(255, 220, 140, 0.55)) drop-shadow(0 0 28px rgba(255, 200, 110, 0.35));
+}
+
+@keyframes bulbSway {
+    0%, 100% { transform: rotate(-1.2deg); }
+    50%      { transform: rotate(1.5deg); }
+}
+
+@keyframes bulbFlicker {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 220, 140, 0.6)) drop-shadow(0 0 30px rgba(255, 200, 110, 0.4)); opacity: 1; }
+    8%       { filter: drop-shadow(0 0 4px rgba(255, 220, 140, 0.15)); opacity: 0.4; }
+    10%      { opacity: 1; }
+    22%, 24% { opacity: 0.2; }
+    25%      { opacity: 1; }
+    47%      { opacity: 0.85; }
+    63%, 66% { opacity: 0.3; filter: drop-shadow(0 0 3px rgba(255, 220, 140, 0.1)); }
+    68%      { opacity: 1; }
+    88%      { opacity: 0.55; }
+}
+
+/* Cone of light projected from the bulb */
+.bulb-cone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(ellipse 70% 90% at 58% -2%,
+            rgba(255, 220, 150, 0.22) 0%,
+            rgba(255, 210, 130, 0.13) 25%,
+            rgba(255, 200, 120, 0.06) 45%,
+            transparent 70%);
+    mix-blend-mode: screen;
+    animation: coneFlicker 3.1s steps(1, end) infinite;
+}
+
+@keyframes coneFlicker {
+    0%, 100% { opacity: 1; }
+    8%       { opacity: 0.25; }
+    10%      { opacity: 1; }
+    22%, 24% { opacity: 0.15; }
+    25%      { opacity: 0.95; }
+    63%, 66% { opacity: 0.2; }
+    68%      { opacity: 1; }
+    88%      { opacity: 0.5; }
+}
+
+/* Shock flash — triggered when clicking the giant number */
+.shock-flash {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 240, 180, 0);
+    pointer-events: none;
+    z-index: 9998;
+    mix-blend-mode: screen;
+}
+
+body.shock .shock-flash {
+    animation: shockFlash 0.85s ease-out;
+}
+
+@keyframes shockFlash {
+    0%   { background: rgba(255, 245, 200, 0.85); }
+    18%  { background: rgba(255, 245, 200, 0); }
+    24%  { background: rgba(255, 240, 180, 0.55); }
+    32%  { background: rgba(255, 240, 180, 0); }
+    48%  { background: rgba(255, 235, 170, 0.3); }
+    58%  { background: rgba(255, 235, 170, 0); }
+    100% { background: rgba(255, 240, 180, 0); }
+}
+
+body.shock .bulb {
+    animation: bulbSway 7s ease-in-out infinite, bulbSurge 0.85s ease-out;
+    filter: drop-shadow(0 0 30px rgba(255, 220, 140, 1)) drop-shadow(0 0 70px rgba(255, 200, 110, 0.8));
+}
+
+@keyframes bulbSurge {
+    0%   { filter: drop-shadow(0 0 60px rgba(255, 240, 180, 1)) drop-shadow(0 0 120px rgba(255, 220, 140, 0.9)); }
+    100% { filter: drop-shadow(0 0 14px rgba(255, 220, 140, 0.6)) drop-shadow(0 0 30px rgba(255, 200, 110, 0.4)); }
+}
+
+body.shock .hero-value {
+    animation: heroShock 0.85s steps(1, end);
+}
+
+@keyframes heroShock {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+    8%       { transform: translate(-8px, 3px) scale(1.04); opacity: 0.6; }
+    16%      { transform: translate(7px, -2px) scale(0.98); opacity: 0.4; }
+    24%      { transform: translate(-4px, -3px) scale(1.02); opacity: 0.9; }
+    40%      { transform: translate(3px, 1px) scale(1); opacity: 0.5; }
+    60%      { transform: translate(-2px, 2px) scale(1.01); opacity: 0.85; }
+}
+
+body.shock .satellite-value {
+    animation: extremeGlitch 0.4s steps(1, end) infinite !important;
+}
+
+/* Cursor-following light — soft warm halo that reveals content */
+.cursor-light {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: screen;
+    background: radial-gradient(circle 240px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(255, 220, 150, 0.18) 0%,
+            rgba(255, 210, 130, 0.09) 35%,
+            rgba(255, 200, 120, 0.03) 60%,
+            transparent 100%);
+    transition: background 0.08s linear;
+    opacity: 0;
+    animation: cursorLightWake 1.4s ease-out 2.2s forwards;
+}
+
+@keyframes cursorLightWake {
+    to { opacity: 1; }
+}
+
+@media (hover: none) {
+    .cursor-light { display: none; }
+}
+
+/* Power-on sequence — black on load, flickers awake */
+.power-on {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    pointer-events: none;
+    z-index: 9999;
+    animation: powerOn 2.2s steps(1, end) forwards;
+}
+
+@keyframes powerOn {
+    0%, 28%  { opacity: 1; }
+    30%      { opacity: 0; }
+    32%      { opacity: 1; }
+    44%      { opacity: 1; }
+    46%      { opacity: 0; }
+    50%      { opacity: 0.92; }
+    54%      { opacity: 0; }
+    66%      { opacity: 0.6; }
+    68%      { opacity: 0; }
+    82%      { opacity: 0.4; }
+    84%      { opacity: 0; }
+    94%      { opacity: 0.2; }
+    96%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .power-on { display: none; }
+    .cursor-light { animation: none; opacity: 1; }
+}
+
+/* Power outage — brief full blackout */
+.power-outage {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    pointer-events: none;
+    z-index: 998;
+    opacity: 0;
+    animation: powerCut 17s steps(1, end) infinite;
+}
+
+@keyframes powerCut {
+    0%, 96%, 100% { opacity: 0; }
+    96.5%         { opacity: 0.92; }
+    97%           { opacity: 0; }
+    97.4%         { opacity: 0.95; }
+    98.2%         { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .bulb-wire { left: 50%; height: 50px; }
+    .bulb { top: 42px; left: calc(50% - 22px); width: 44px; height: 66px; transform-origin: 50% -42px; }
+    .bulb-cone {
+        background: radial-gradient(ellipse 80% 90% at 50% -2%,
+                rgba(255, 220, 150, 0.22) 0%,
+                rgba(255, 210, 130, 0.13) 25%,
+                rgba(255, 200, 120, 0.06) 45%,
+                transparent 70%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bulb, .bulb-wire { animation: none; }
+    .bulb-cone, .power-outage { animation: none; opacity: 0.8; }
+    .power-outage { display: none; }
+}
+
 /* Heavy vignette - darkness closing in */
 .vignette-overlay {
     content: '';

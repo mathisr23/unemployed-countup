@@ -4,14 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compteur de Chômage</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="broken-effects.css">
+    <title>Mathis — Toujours au chômage</title>
+    <meta name="description" content="Compteur en temps réel du nombre de jours, heures et secondes depuis l'obtention de mon diplôme. Toujours sans emploi. Toujours disponible immédiatement.">
+    <meta property="og:title" content="Mathis — Toujours au chômage">
+    <meta property="og:description" content="Compteur satirique en temps réel depuis l'obtention de mon diplôme. 400+ candidatures, 0 dignité restante.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Rubik+Glitch&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="broken-effects.css?v=5">
 </head>
 
 <body>
+    <!-- Hanging bulb + cone of light -->
+    <div class="bulb-scene">
+        <div class="bulb-wire"></div>
+        <svg class="bulb" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <radialGradient id="glassGlow" cx="50%" cy="40%" r="55%">
+                    <stop offset="0%" stop-color="#ffe9a8" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#caa860" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#3a2f1a" stop-opacity="0.6"/>
+                </radialGradient>
+            </defs>
+            <rect x="22" y="0" width="16" height="14" fill="#222" />
+            <rect x="20" y="12" width="20" height="6" rx="1" fill="#2a2a2a" />
+            <rect x="22" y="18" width="16" height="3" fill="#1a1a1a" />
+            <rect x="22" y="22" width="16" height="3" fill="#1a1a1a" />
+            <rect x="22" y="26" width="16" height="3" fill="#1a1a1a" />
+            <ellipse cx="30" cy="55" rx="22" ry="28" fill="url(#glassGlow)" />
+            <path d="M22 50 Q30 40 38 50 Q34 58 30 62 Q26 58 22 50 Z" fill="#fff3c4" opacity="0.9" />
+        </svg>
+        <div class="bulb-cone"></div>
+    </div>
+
+    <!-- Cursor-following light -->
+    <div class="cursor-light"></div>
+
+    <!-- Shock flash overlay (triggered on click) -->
+    <div class="shock-flash"></div>
+
+    <!-- Power-on sequence (covers everything on load, then dies away) -->
+    <div class="power-on"></div>
+
     <!-- Broken/Depressing Visual Overlays -->
+    <div class="power-outage"></div>
     <div class="vignette-overlay"></div>
     <div class="crack-overlay"></div>
     <div class="static-overlay"></div>
@@ -36,6 +75,9 @@
     <div class="dust-particles"></div>
     <div class="faded-overlay"></div>
 
+    <!-- Background editorial type -->
+    <div class="wallpaper-text" aria-hidden="true">TOUJOURS</div>
+
     <!-- Particules flottantes -->
     <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
     <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
@@ -44,28 +86,34 @@
     <div class="particle" style="left: 90%; animation-delay: 12s;"></div>
 
     <div class="container">
-        <h1>Depuis combien de temps suis-je au chômage après avoir obtenu mon diplôme ?</h1>
+        <h1>Bonjour, suite à votre candidature<span class="dying-letter">…</span></h1>
 
-        <div class="counter-grid">
-            <div class="counter-box">
-                <div class="counter-value" id="years">0</div>
-                <div class="counter-label">Années</div>
+        <div class="counter-hero">
+            <div class="satellite satellite-tl">
+                <span class="satellite-value" id="years">0</span>
+                <span class="satellite-label">années</span>
             </div>
-            <div class="counter-box">
-                <div class="counter-value" id="months">0</div>
-                <div class="counter-label">Mois</div>
+            <div class="satellite satellite-tr">
+                <span class="satellite-value" id="months">0</span>
+                <span class="satellite-label">mois</span>
             </div>
-            <div class="counter-box">
-                <div class="counter-value" id="days">0</div>
-                <div class="counter-label">Jours</div>
+
+            <div class="hero-number">
+                <div class="hero-value" id="days">0</div>
+                <div class="hero-label">jours sans emploi</div>
             </div>
-            <div class="counter-box">
-                <div class="counter-value" id="hours">0</div>
-                <div class="counter-label">Heures</div>
+
+            <div class="satellite satellite-bl">
+                <span class="satellite-value" id="hours">0</span>
+                <span class="satellite-label">heures</span>
             </div>
-            <div class="counter-box">
-                <div class="counter-value" id="seconds">0</div>
-                <div class="counter-label">Secondes</div>
+            <div class="satellite satellite-bc">
+                <span class="satellite-value" id="minutes">0</span>
+                <span class="satellite-label">minutes</span>
+            </div>
+            <div class="satellite satellite-br corrupted">
+                <span class="satellite-value" id="seconds">0</span>
+                <span class="satellite-label">secondes</span>
             </div>
         </div>
 
@@ -74,36 +122,52 @@
         </div>
 
         <div class="start-date" style="margin-top: 1rem;">
-            200+ candidatures • 1 portfolio que même ma mère n'a pas vu en entier • 6 projets • Des dizaines de projets
-            avortés • 0 entretien RH • <strong>0 dignité restante</strong>
+            400+ candidatures • 6 projets perso • 12 relances sans réponse • 1 mère qui dit <em>« ça va finir par marcher »</em> depuis <span id="mom-duration">…</span> • <strong>0 dignité restante</strong>
         </div>
 
-        <div class="skills-section">
-            <h2 class="skills-title">Mes compétences acquises pendant cette période bénie</h2>
-            <ul class="skills-list">
-                <li style="--item-index: 0;">Maîtrise avancée du doomscrolling LinkedIn</li>
-                <li style="--item-index: 1;">Niveau C1 en reformulation de « disponible immédiatement »</li>
-                <li style="--item-index: 2;">Expert en ouvrir/fermer 17 onglets Indeed par jour</li>
-                <li style="--item-index: 3;">400h+ sur Canva à refaire le CV pour la 47e fois</li>
-                <li style="--item-index: 4;">Niveau expert en détecter le message "nous avons choisi un autre profil
-                    plus en adéquation"</li>
-                <li style="--item-index: 5;">Maîtrise du "ça va aller" prononcé à voix haute seul dans sa chambre à 3h
-                    du mat"</li>
-                <li style="--item-index: 6;">9/10 en scroll infini sur Awwwards pour se torturer avec des sites primés
-                    qui ont 0 bug, 120fps
-                    smooth scroll, shaders de ouf et des transitions que je mettrais 3 ans à coder seul dans ma chambre
-                </li>
-            </ul>
+        <div class="notes-section">
+            <h2 class="notes-title">Compétences acquises pendant cette période bénie</h2>
+            <div class="notes-wall">
+                <div class="note" style="--rot: -3.5deg;">
+                    <span class="note-tape"></span>
+                    Maîtrise avancée du doomscrolling LinkedIn
+                </div>
+                <div class="note" style="--rot: 2.2deg;">
+                    <span class="note-tape"></span>
+                    Niveau C1 en reformulation de « disponible immédiatement »
+                </div>
+                <div class="note" style="--rot: -1.8deg;">
+                    <span class="note-tape"></span>
+                    Expert en ouvrir/fermer 17 onglets Indeed par jour
+                </div>
+                <div class="note" style="--rot: 3.1deg;">
+                    <span class="note-tape"></span>
+                    400h+ sur Canva à refaire le CV pour la 47<sup>e</sup> fois
+                </div>
+                <div class="note" style="--rot: -2.4deg;">
+                    <span class="note-tape"></span>
+                    Niveau expert en détecter <em>« nous avons choisi un autre profil plus en adéquation »</em>
+                </div>
+                <div class="note" style="--rot: 1.6deg;">
+                    <span class="note-tape"></span>
+                    Maîtrise du <em>« ça va aller »</em> prononcé seul dans sa chambre à 3h du mat
+                </div>
+                <div class="note note-wide" style="--rot: -0.9deg;">
+                    <span class="note-tape"></span>
+                    9/10 en scroll infini sur Awwwards pour se torturer avec des sites primés à 120fps, shaders de ouf et transitions que je mettrais 3 ans à coder seul dans ma chambre
+                </div>
+            </div>
         </div>
 
         <div class="cta-section">
-            <a href="mailto:rivieremathis23@gmail.com" class="cta-button">
-                <span class="cta-button-text">
-                    Me contacter quand même ?
-                    <span class="cta-subtext">Oui je suis toujours disponible immédiatement (depuis 1 an et 4
-                        mois)</span>
-                </span>
-            </a>
+            <div class="cta-magnet" id="ctaMagnet">
+                <a href="mailto:rivieremathis23@gmail.com" class="cta-button">
+                    <span class="cta-button-text">
+                        M'écrire (je vais répondre dans les 12 secondes)
+                        <span class="cta-subtext">Disponible immédiatement depuis <span id="cta-duration">…</span></span>
+                    </span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -113,15 +177,15 @@
             <div class="popup-title">Tu es toujours là ?</div>
             <div class="popup-coffee">☕</div>
             <div class="popup-message">
-                … Moi aussi. On est deux perdants.<br>
-                Veux-tu un café virtuel ?<br>
-                <small style="color: rgba(255, 255, 255, 0.5);">(il est froid depuis 14 mois)</small>
+                Plus longtemps que la plupart des RH.<br>
+                Un café ?<br>
+                <small style="color: rgba(255, 255, 255, 0.5);">(il est tiède, comme les retours sur mon CV)</small>
             </div>
             <button class="popup-close" onclick="closePopup()">Non merci, j'ai déjà assez de problèmes</button>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=5"></script>
 </body>
 
 </html>
